@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Homes | Luxury Living</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Luxury Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        amber: {
+                            450: '#F59E0B', 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 1s ease-out forwards;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400 selection:text-slate-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-900/95 backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-amber-500 p-1 rounded-sm">
+                        <i data-lucide="home" class="h-6 w-6 text-slate-900"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-white tracking-wider font-serif">ELITE<span class="text-amber-400">HOMES</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-slate-300 hover:text-amber-400 transition-colors text-sm uppercase tracking-widest font-medium">Residences</a>
+                    <a href="#amenities" class="text-slate-300 hover:text-amber-400 transition-colors text-sm uppercase tracking-widest font-medium">Amenities</a>
+                    <a href="#gallery" class="text-slate-300 hover:text-amber-400 transition-colors text-sm uppercase tracking-widest font-medium">Gallery</a>
+                    <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" 
+                        class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 px-6 py-2.5 rounded-sm font-bold uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-[0_4px_14px_rgba(245,158,11,0.4)]">
+                        Book Visit
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-amber-400 focus:outline-none">
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 animate-fade-in-up">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="mobile-link block px-3 py-4 text-base font-medium text-slate-300 hover:text-amber-400 border-b border-slate-800">Residences</a>
+                <a href="#amenities" class="mobile-link block px-3 py-4 text-base font-medium text-slate-300 hover:text-amber-400 border-b border-slate-800">Amenities</a>
+                <a href="#gallery" class="mobile-link block px-3 py-4 text-base font-medium text-slate-300 hover:text-amber-400 border-b border-slate-800">Gallery</a>
+                <a href="#contact" class="mobile-link block px-3 py-4 text-base font-bold text-amber-400 bg-slate-800/50 mt-2">BOOK A VISIT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-slate-900">
+            <img 
+                src="https://images.unsplash.com/photo-1600596542815-3ad19fb6a208?q=80&w=2075&auto=format&fit=crop"
+                alt="Luxury Villa" 
+                class="w-full h-full object-cover opacity-60 transition-transform duration-[20s] hover:scale-110"
+                onerror="handleImageError(this)"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-16">
+            <div class="max-w-3xl animate-fade-in-up">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="h-[1px] w-12 bg-amber-400"></div>
+                    <span class="text-amber-400 text-sm font-bold tracking-[0.3em] uppercase">Ready to Move In</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-6 drop-shadow-2xl font-serif">
+                    Elevate Your <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">Living Standards</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-200 mb-10 font-light max-w-2xl leading-relaxed border-l-2 border-amber-500 pl-6">
+                    Don't just buy a house; claim your status. Experience the pinnacle of architectural design in the city's most coveted address.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" 
+                        class="px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-amber-500/20">
+                        Book Site Visit <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                    </button>
+                    <button class="px-8 py-4 border border-white/30 text-white font-bold uppercase tracking-widest hover:bg-white/10 backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="h-4 w-4 fill-current"></i> Watch Video
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+                <div class="w-1 h-2 bg-amber-400 rounded-full mt-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="relative z-20 -mt-24 px-4 mb-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-0 bg-white shadow-2xl rounded-sm overflow-hidden border-t-4 border-amber-500">
+                <div class="p-8 text-center border-r border-slate-100 group hover:bg-amber-50 transition-colors">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors font-serif">150+</h3>
+                    <p class="text-slate-500 text-xs md:text-sm uppercase tracking-widest font-semibold">Happy Families</p>
+                </div>
+                <div class="p-8 text-center border-r border-slate-100 group hover:bg-amber-50 transition-colors">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors font-serif">4 & 5 BHK</h3>
+                    <p class="text-slate-500 text-xs md:text-sm uppercase tracking-widest font-semibold">Premium Units</p>
+                </div>
+                <div class="p-8 text-center border-r border-slate-100 group hover:bg-amber-50 transition-colors">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors font-serif">12% PA</h3>
+                    <p class="text-slate-500 text-xs md:text-sm uppercase tracking-widest font-semibold">Starting ROI</p>
+                </div>
+                <div class="p-8 text-center group hover:bg-amber-50 transition-colors">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors font-serif">Ready</h3>
+                    <p class="text-slate-500 text-xs md:text-sm uppercase tracking-widest font-semibold">Completion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative group">
+                    <div class="absolute -top-4 -left-4 w-full h-full border-2 border-amber-500/30 z-0 transform translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform"></div>
+                    <img 
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974&auto=format&fit=crop"
+                        alt="Luxury Interior" 
+                        class="relative z-10 w-full h-[500px] object-cover shadow-2xl grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+                        onerror="handleImageError(this)"
+                    />
+                    <div class="absolute bottom-8 right-[-20px] bg-slate-900 p-6 shadow-xl z-20 border-l-4 border-amber-500">
+                        <p class="text-slate-400 text-xs uppercase tracking-wider mb-1">Floor Area</p>
+                        <p class="text-white text-3xl font-bold font-serif">4,500 <span class="text-amber-500 text-lg font-sans">Sq.ft</span></p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-amber-600 font-bold uppercase tracking-widest text-sm mb-4">The Lifestyle You Deserve</h4>
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight font-serif">Space that breathes <br/>Luxury.</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed text-lg">
+                        Imagine waking up to sun-drenched rooms and spending evenings in your expansive living area. We don't just sell walls; we sell the backdrop for your family's best memories.
+                    </p>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-start p-4 bg-slate-50 rounded-lg hover:bg-amber-50 transition-colors border border-transparent hover:border-amber-200">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-amber-500 mr-4 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-900">Italian Marble Flooring</h5>
+                                <p class="text-sm text-slate-500">Imported perfection in every step</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-4 bg-slate-50 rounded-lg hover:bg-amber-50 transition-colors border border-transparent hover:border-amber-200">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-amber-500 mr-4 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-900">Floor-to-Ceiling Windows</h5>
+                                <p class="text-sm text-slate-500">Uninterrupted panoramic views</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-4 bg-slate-50 rounded-lg hover:bg-amber-50 transition-colors border border-transparent hover:border-amber-200">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-amber-500 mr-4 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-900">Smart Security</h5>
+                                <p class="text-sm text-slate-500">Biometric access & video door phones</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-4 font-serif">Resort Living, Everyday</h2>
+                    <p class="text-slate-400 max-w-xl">Why go on a vacation when your home feels like one? <br/>Premium amenities designed for relaxation and recreation.</p>
+                </div>
+                <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="hidden md:flex items-center gap-2 text-amber-400 hover:text-white transition-colors uppercase tracking-wider text-sm font-bold mt-6 md:mt-0">
+                    Download Brochure <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 border border-white/10 hover:bg-amber-500/10 hover:border-amber-500/50 transition-all duration-300 group">
+                    <div class="text-amber-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="wifi" class="h-8 w-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Smart Connectivity</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-300">Gigabit internet ready infrastructure.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 border border-white/10 hover:bg-amber-500/10 hover:border-amber-500/50 transition-all duration-300 group">
+                    <div class="text-amber-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="shield" class="h-8 w-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">3-Tier Security</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-300">24/7 Guards, CCTV & Perimeter control.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 border border-white/10 hover:bg-amber-500/10 hover:border-amber-500/50 transition-all duration-300 group">
+                    <div class="text-amber-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="car" class="h-8 w-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Ample Parking</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-300">2 Covered spots per unit + Guest parking.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 border border-white/10 hover:bg-amber-500/10 hover:border-amber-500/50 transition-all duration-300 group">
+                    <div class="text-amber-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="star" class="h-8 w-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Luxury Clubhouse</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-300">Gym, Spa, Indoor Games & Banquet Hall.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <h2 class="text-4xl font-bold text-slate-900 text-center mb-12 font-serif">Visual Tour</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto md:h-[600px]">
+                <!-- Main Large Image -->
+                <div class="md:col-span-2 h-[300px] md:h-full relative group overflow-hidden rounded-lg shadow-xl cursor-pointer">
+                    <img 
+                        src="https://images.unsplash.com/photo-1572331165267-854da2b00cc6?q=80&w=2574&auto=format&fit=crop" 
+                        alt="Swimming Pool" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        onerror="handleImageError(this)"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <span class="bg-amber-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Relaxation</span>
+                        <h3 class="text-white text-3xl font-bold font-serif">Infinity Pool Deck</h3>
+                    </div>
+                </div>
+
+                <!-- Side Images -->
+                <div class="flex flex-col gap-6 h-[600px] md:h-full">
+                    <div class="h-1/2 relative group overflow-hidden rounded-lg shadow-xl cursor-pointer">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2600&auto=format&fit=crop" 
+                            alt="Modern Kitchen" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onerror="handleImageError(this)"
+                        />
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-white text-xl font-bold font-serif">Modular Kitchen</h3>
+                        </div>
+                    </div>
+                    <div class="h-1/2 relative group overflow-hidden rounded-lg shadow-xl cursor-pointer">
+                        <img 
+                            src="https://images.unsplash.com/photo-1484154218962-a1c002085d2f?q=80&w=2574&auto=format&fit=crop" 
+                            alt="Balcony View" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onerror="handleImageError(this)"
+                        />
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-white text-xl font-bold font-serif">Private Balconies</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden grid lg:grid-cols-5">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 bg-slate-900 p-10 text-white flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500 rounded-full blur-3xl opacity-20 -mr-16 -mt-16"></div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 font-serif">Contact Information</h3>
+                        <p class="text-slate-400 mb-8 leading-relaxed">
+                            Fill up the form and our Team will get back to you within 24 hours. Limited units available for current pricing.
+                        </p>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i data-lucide="phone" class="h-6 w-6 text-amber-500 mr-4"></i>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase">Call Anytime</p>
+                                    <p class="font-bold tracking-wide">+91 98765 43210</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="mail" class="h-6 w-6 text-amber-500 mr-4"></i>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase">Email Us</p>
+                                    <p class="font-bold tracking-wide">sales@elitehomes.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="map-pin" class="h-6 w-6 text-amber-500 mr-4"></i>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase">Visit Site</p>
+                                    <p class="font-bold tracking-wide">Jubilee Hills, Hyderabad</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 flex space-x-4">
+                        <a href="#" class="p-2 bg-slate-800 rounded-full hover:bg-amber-500 hover:text-slate-900 transition-colors"><i data-lucide="facebook" class="h-5 w-5"></i></a>
+                        <a href="#" class="p-2 bg-slate-800 rounded-full hover:bg-amber-500 hover:text-slate-900 transition-colors"><i data-lucide="instagram" class="h-5 w-5"></i></a>
+                        <a href="#" class="p-2 bg-slate-800 rounded-full hover:bg-amber-500 hover:text-slate-900 transition-colors"><i data-lucide="mail" class="h-5 w-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-3 p-10 bg-white">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-slate-900 font-serif">Schedule Your Private Tour</h3>
+                        <p class="text-slate-500 text-sm mt-2">Take the first step towards your dream home.</p>
+                    </div>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-slate-700 text-xs font-bold mb-2 uppercase tracking-wider">Full Name</label>
+                                <input type="text" required class="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-slate-700 text-xs font-bold mb-2 uppercase tracking-wider">Phone Number</label>
+                                <input type="tel" required class="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="+91 XXXXX XXXXX">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-slate-700 text-xs font-bold mb-2 uppercase tracking-wider">Interested In</label>
+                                <select class="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded-sm focus:outline-none focus:border-amber-500 transition-all">
+                                    <option>4 BHK Luxury Villa</option>
+                                    <option>5 BHK Premium Villa</option>
+                                    <option>Custom Plot</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-slate-700 text-xs font-bold mb-2 uppercase tracking-wider">Visit Date</label>
+                                <input type="date" class="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded-sm focus:outline-none focus:border-amber-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit" id="submit-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 uppercase tracking-widest transition-all shadow-lg hover:shadow-xl flex justify-center items-center gap-2">
+                                Confirm Booking
+                            </button>
+                            <p class="text-center text-xs text-slate-400 mt-4">No spam. Your details are safe with us.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <i data-lucide="home" class="h-6 w-6 text-amber-500"></i>
+                    <span class="text-xl font-bold text-white tracking-wider font-serif">ELITE<span class="text-amber-500">HOMES</span></span>
+                </div>
+                <div class="text-sm">
+                    <p>&copy; 2026 Elite Homes Developers. All Rights Reserved.</p>
+                    <p class="text-xs mt-1 text-center md:text-right">Designed by <span class="text-amber-500 font-bold">JOSEPH Tech Solutions</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i data-lucide="x" class="h-8 w-8"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="h-8 w-8"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Close menu when clicking links
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="h-8 w-8"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Form Submission Logic
+        const form = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Change button state
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="flex items-center text-green-400"><i data-lucide="check-circle" class="mr-2 h-5 w-5"></i> Request Received</span>`;
+            submitBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+            submitBtn.classList.add('bg-slate-800');
+            lucide.createIcons();
+
+            // Reset after 3 seconds
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalContent;
+                submitBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+                submitBtn.classList.remove('bg-slate-800');
+                form.reset();
+                lucide.createIcons();
+            }, 3000);
+        });
+
+        // Image Fallback Handler (Psychology: Safety Net)
+        function handleImageError(img) {
+            img.style.display = 'none';
+            const parent = img.parentElement;
+            parent.style.backgroundColor = '#1e293b'; // slate-800
+            parent.classList.add('flex', 'items-center', 'justify-center');
+            parent.innerHTML = '<div class="text-center"><i data-lucide="image-off" class="h-8 w-8 text-slate-600 mx-auto mb-2"></i><span class="text-slate-500 text-sm">Image Loading...</span></div>';
+            lucide.createIcons();
+        }
+    </script>
+</body>
+  </html>
